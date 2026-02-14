@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-color: #f5f0e8;
+  --text-color: #3d342b;
+  --accent-color: #c94a4a;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* 胶片噪点效果 */
+.film-noise::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* 暗角效果 */
+.vignette::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 49;
+  background: radial-gradient(circle, transparent 50%, rgba(0, 0, 0, 0.15) 100%);
+}
+
+/* 胶卷齿孔边框 */
+.film-frame {
+  position: relative;
+  background: #fff;
+  padding: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.film-frame::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #1a1a1a 0px,
+    #1a1a1a 8px,
+    transparent 8px,
+    transparent 16px
+  );
+}
+
+/* 照片旋转动画 */
+.photo-rotate-neg { transform: rotate(-2deg); }
+.photo-rotate-pos { transform: rotate(2deg); }
+.photo-rotate-none { transform: rotate(0deg); }
+
+/* 纸张纹理 */
+.paper-texture {
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04' numOctaves='5'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paper)' opacity='0.3'/%3E%3C/svg%3E");
+}
+
+/* 手写字体类 */
+.font-handwriting {
+  font-family: var(--font-ma-shan-zheng), cursive;
+}
+
+/* 装饰线 */
+.decorative-line {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--text-color) 20%, var(--text-color) 80%, transparent);
+  opacity: 0.3;
+}
+
+/* 日期印章样式 */
+.date-stamp {
+  font-family: var(--font-zhi-mang-xing), cursive;
+  color: var(--accent-color);
+  border: 2px solid var(--accent-color);
+  border-radius: 4px;
+  padding: 4px 12px;
+  display: inline-block;
+  transform: rotate(-5deg);
+  opacity: 0.9;
+}
